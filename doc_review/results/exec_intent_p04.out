@@ -1,0 +1,10 @@
+5-interval chain [s,e)                : n= 5, opt=3, greedy=[3..3], counterexample=NO
+11-interval dup [s,e) dynamic         : n=11, opt=4, greedy=[3..3], counterexample=YES
+11-interval dup [s,e] touch=overlap   : n=11, opt=4, greedy=[4..4], counterexample=NO
+  middle [4,7) conflicts: open=2, closed(touch)=8
+11-interval distinct [s,e) dynamic    : n=11, opt=4, greedy=[3..3], counterexample=YES
+9-interval [s,e) STATIC initial deg   : n= 9, opt=4, greedy=[3..3], counterexample=YES
+9-interval [s,e] STATIC touch=overlap : n= 9, opt=4, greedy=[3..3], counterexample=YES
+9-interval [s,e) DYNAMIC recount      : n= 9, opt=4, greedy=[3..4], counterexample=NO
+Any counterexample for STATIC initial deg with n <= 8? NO
+EXIT 0

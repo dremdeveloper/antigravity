@@ -1,0 +1,13 @@
+Ascending 1..32 path of 32: 32 -> 16 -> 8 -> 4 -> 2 -> 1 (steps=5)
+
+=== Heap Construction Comparisons per Element ===
+N=10000 | rand_ins=2.271740 | rand_bu=1.878940 | asc_ins=11.363100 (total=113631) | asc_bu=1.998200 (total=19982) | desc_ins=9999 (N-1=9999) | desc_bu=9999 (N-1=9999)
+N=100000 | rand_ins=2.278958 | rand_bu=1.880938 | asc_ins=14.689460 (total=1468946) | asc_bu=1.999780 (total=199978) | desc_ins=99999 (N-1=99999) | desc_bu=99999 (N-1=99999)
+N=1000000 | rand_ins=2.280681 | rand_bu=1.881151 | asc_ins=17.951445 (total=17951445) | asc_bu=1.999974 (total=1999974) | desc_ins=999999 (N-1=999999) | desc_bu=999999 (N-1=999999)
+  N=1,000,000 (seeds 1..5) sift-up avg steps (excl. root) = 1.2807
+  Sift-up step >= k (% of N-1): >=1: 61.4658%, >=2: 32.6548%, >=3: 16.8065%, >=4: 8.5282%
+
+=== N = 1..5000 Ascending Bottom-up Bound Check ===
+Violations of comps <= 2(N-1): 0 | Violations of sum floor(N/2^k) <= N-1: 0 | Tightest gap 2(N-1) - comps for N>=2: 1 (at N=2)
+ALL ASSERTIONS PASSED FOR PROBLEM 09!
+EXIT 0

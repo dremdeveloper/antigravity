@@ -1,0 +1,12 @@
+=== Project 14: 2x2 Cube Verification ===
+Memory sizes:
+  dist_cube   = 3674160 bytes (limit: 4,000,000 bytes)
+  queue_cube  = 14696640 bytes (excluded from 4MB limit)
+  trans_table = 103842 bytes (perm_trans=90720 + ori_trans=13122)
+1. Bijection & orientation mod-3 invariant over all 3674160 states: PASS
+2. 4x90deg=id (PASS) and CW*CCW=id (PASS) across all 3,674,160 states
+3. Full 24-Sticker vs Corner-Orientation cross-check (all 3,674,160 states x 9 moves = 33,067,440 transitions): 100% EXACT MATCH
+4. HTM BFS: total=3674160, max_dist=11, table_match=100% MATCH, dist(U^2)=1, peak_q(after_pop)=1901535 (7.61 MB), peak_q(before_pop)=1901536
+5. QTM BFS: total=3674160, max_dist=14, table_match=100% MATCH, dist(U^2)=2, peak_q(after_pop)=1499077 (6.00 MB), peak_q(before_pop)=1499078
+6. Mutation test (swapping U CW/CCW): HTM dist distribution identical=YES, caught by 24-sticker check=YES
+EXIT 0

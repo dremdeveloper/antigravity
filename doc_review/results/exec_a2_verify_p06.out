@@ -1,0 +1,49 @@
+Trace [2, 1, 3]: After popping 1, stack (bottom->top) = [2]
+Trace [2, 3, 1]: After popping 1, stack (bottom->top) = [2, 3]
+Trace [2, 4, 3, 1]: After popping 1, stack (bottom->top) = [2, 4, 3]
+Trace [1, 2, 4, 3]: After popping 1, stack (bottom->top) = []
+
+=== N = 1..8 Exhaustive Check ===
+N=1 | stack=1 | no231=1 | C(N)=1 | mismatch_231=0 | no_adj_231=1 (missed=0)
+N=2 | stack=2 | no231=2 | C(N)=2 | mismatch_231=0 | no_adj_231=2 (missed=0)
+N=3 | stack=5 | no231=5 | C(N)=5 | mismatch_231=0 | no_adj_231=5 (missed=0)
+N=4 | stack=14 | no231=14 | C(N)=14 | mismatch_231=0 | no_adj_231=16 (missed=2)
+  Missed permutations at N=4: [2, 4, 3, 1] [3, 1, 4, 2] 
+N=5 | stack=42 | no231=42 | C(N)=42 | mismatch_231=0 | no_adj_231=63 (missed=21)
+N=6 | stack=132 | no231=132 | C(N)=132 | mismatch_231=0 | no_adj_231=296 (missed=164)
+N=7 | stack=429 | no231=429 | C(N)=429 | mismatch_231=0 | no_adj_231=1623 (missed=1194)
+N=8 | stack=1430 | no231=1430 | C(N)=1430 | mismatch_231=0 | no_adj_231=10176 (missed=8746)
+
+=== N = 1..10, K = 0..N Bounded Stack Exhaustive Check ===
+N=1: all K=0..1 match F(N,K) 100% (F(N,2)=1, F(N,3)=1, F(N,N)=1)
+N=2: all K=0..2 match F(N,K) 100% (F(N,2)=2, F(N,3)=2, F(N,N)=2)
+N=3: all K=0..3 match F(N,K) 100% (F(N,2)=4, F(N,3)=5, F(N,N)=5)
+N=4: all K=0..4 match F(N,K) 100% (F(N,2)=8, F(N,3)=13, F(N,N)=14)
+N=5: all K=0..5 match F(N,K) 100% (F(N,2)=16, F(N,3)=34, F(N,N)=42)
+N=6: all K=0..6 match F(N,K) 100% (F(N,2)=32, F(N,3)=89, F(N,N)=132)
+N=7: all K=0..7 match F(N,K) 100% (F(N,2)=64, F(N,3)=233, F(N,N)=429)
+N=8: all K=0..8 match F(N,K) 100% (F(N,2)=128, F(N,3)=610, F(N,N)=1430)
+N=9: all K=0..9 match F(N,K) 100% (F(N,2)=256, F(N,3)=1597, F(N,N)=4862)
+N=10: all K=0..10 match F(N,K) 100% (F(N,2)=512, F(N,3)=4181, F(N,N)=16796)
+
+K=2 (N=1..8): 1, 2, 4, 8, 16, 32, 64, 128
+K=3 (N=1..8): 1, 2, 5, 13, 34, 89, 233, 610
+
+=== N = 15, K = 1..15 ===
+K=1: computed=1 | doc=1 | match=YES | non-decreasing=YES
+K=2: computed=16384 | doc=16384 | match=YES | non-decreasing=YES
+K=3: computed=514229 | doc=514229 | match=YES | non-decreasing=YES
+K=4: computed=2391485 | doc=2391485 | match=YES | non-decreasing=YES
+K=5: computed=5057369 | doc=5057369 | match=YES | non-decreasing=YES
+K=6: computed=7319744 | doc=7319744 | match=YES | non-decreasing=YES
+K=7: computed=8704089 | doc=8704089 | match=YES | non-decreasing=YES
+K=8: computed=9358677 | doc=9358677 | match=YES | non-decreasing=YES
+K=9: computed=9603089 | doc=9603089 | match=YES | non-decreasing=YES
+K=10: computed=9675125 | doc=9675125 | match=YES | non-decreasing=YES
+K=11: computed=9691625 | doc=9691625 | match=YES | non-decreasing=YES
+K=12: computed=9694469 | doc=9694469 | match=YES | non-decreasing=YES
+K=13: computed=9694817 | doc=9694817 | match=YES | non-decreasing=YES
+K=14: computed=9694844 | doc=9694844 | match=YES | non-decreasing=YES
+K=15: computed=9694845 | doc=9694845 | match=YES | non-decreasing=YES
+C(15) = 9694845 (ALL ASSERTIONS PASSED)
+EXIT 0

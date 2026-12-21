@@ -1,0 +1,10 @@
+Table 1 (1): pearson=0, dp=0
+Table 2 (7,5,1): pearson=10, dp=10
+Table 3 (test system): pearson=1000000006
+Max 10^9 boundary test: pearson=1000000002
+Total constructed small systems: 1012
+1,012 systems time: 0.000082 s, mismatch=0, canonical(0)=326, non-canonical=686
+{6,5,1} first counterexample = 10
+{6,5,3,1} exact=8, early_fwd=10, early_rev=8
+20,000 random systems mismatch vs DP: 0
+EXIT 0

@@ -1,0 +1,31 @@
+[1,2,3]: rot=1 (L=1, R=0), root=2
+[2,1,3]: rot=0, root=2
+
+=== S(h) for h = 1..10 & Level-Order Zero-Rotation Verification ===
+h=1: S(h)=1, final_height=1, rotations=0
+h=2: S(h)=2, final_height=2, rotations=0
+h=3: S(h)=4, final_height=3, rotations=0
+h=4: S(h)=7, final_height=4, rotations=0
+h=5: S(h)=12, final_height=5, rotations=0
+h=6: S(h)=20, final_height=6, rotations=0
+h=7: S(h)=33, final_height=7, rotations=0
+h=8: S(h)=54, final_height=8, rotations=0
+h=9: S(h)=88, final_height=9, rotations=0
+h=10: S(h)=143, final_height=10, rotations=0
+
+=== Height 6 (20 nodes) Level Order ===
+Computed: 13, 8, 18, 5, 11, 16, 20, 3, 7, 10, 12, 15, 17, 19, 2, 4, 6, 9, 14, 1
+Matches doc line 694: YES
+
+=== Height 6 Preorder Insertion ===
+Preorder: 13, 8, 5, 3, 2, 1, 4, 7, 6, 11, 10, 9, 12, 18, 16, 15, 14, 17, 20, 19
+First rotation at insertion #3 (key=5), total rotations=18 (L=8, R=10), final height=5
+Exhaustive h=3 (n=4): zero_rot_fixed_left_heavy_shape=2 (any_orientation_height_3=8)
+Exhaustive h=4 (n=7): zero_rot_fixed_left_heavy_shape=12 (any_orientation_height_4=192)
+
+=== Bitmask DP for Topological Orders & Rotation-Free AVL Orders ===
+h=3 (n=4): topo_DP=3 (hook_formula=3) | rotation_free_AVL_DP=2
+h=4 (n=7): topo_DP=45 (hook_formula=45) | rotation_free_AVL_DP=12
+h=6 (n=20): topo_DP=101015343000 (hook_formula=101015343000) | rotation_free_AVL_DP=253808640
+ALL ASSERTIONS PASSED FOR PROBLEM 10!
+EXIT 0

@@ -1,0 +1,41 @@
+N=3 [2,3,1] (last smallest) comps=3, [1,3,2] (last median) comps=2
+
+=== N = 1..8 Exact Fractions & Closed Form 2(N+1)H(N) - 4N & BST Depth Sum ===
+N=1: sim=0/1 | formula=0/1 | doc=0/1 | BST_depth_sum=0/1
+N=2: sim=1/1 | formula=1/1 | doc=1/1 | BST_depth_sum=1/1
+N=3: sim=8/3 | formula=8/3 | doc=8/3 | BST_depth_sum=8/3
+N=4: sim=29/6 | formula=29/6 | doc=29/6 | BST_depth_sum=29/6
+N=5: sim=37/5 | formula=37/5 | doc=37/5 | BST_depth_sum=37/5
+N=6: sim=103/10 | formula=103/10 | doc=103/10 | BST_depth_sum=103/10
+N=7: sim=472/35 | formula=472/35 | doc=472/35 | BST_depth_sum=472/35
+N=8: sim=2369/140 | formula=2369/140 | doc=2369/140 | BST_depth_sum=2369/140
+
+[7,7,7,7] comparisons: (<=)=6, (<)=6 (doc=6)
+
+=== N = 1,000,000 Distinct Keys ===
+H(10^6) = 14.392727
+Exact A(10^6) = 24785482.231185
+N log2(N) = 19931568.569324
+Exact A(N) / (N log2 N) = 1.243529 (rounded 2 decimals: 1.24)
+  Random permutation seed 1: comps=25518857, comps/(N log2 N)=1.2803
+  Random permutation seed 2: comps=24346705, comps/(N log2 N)=1.2215
+  Random permutation seed 3: comps=24329084, comps/(N log2 N)=1.2206
+  Random permutation seed 4: comps=25151952, comps/(N log2 N)=1.2619
+  Random permutation seed 5: comps=24483040, comps/(N log2 N)=1.2284
+
+=== N = 1,000,000 Duplicate Keys (Denominator = Exact A(10^6)) ===
+M=1000 | seed1 (<=)=20.6705, (<)=20.6903 | 5-seed avg (<=)=20.6925 (2-dec: 20.69), (<)=20.6910 (2-dec: 20.69)
+M=10000 | seed1 (<=)=2.7029, (<)=2.7235 | 5-seed avg (<=)=2.7353 (2-dec: 2.74), (<)=2.7326 (2-dec: 2.73)
+M=100000 | seed1 (<=)=1.0816, (<)=1.0949 | 5-seed avg (<=)=1.0911 (2-dec: 1.09), (<)=1.0851 (2-dec: 1.09)
+Ascending 1..32 path of 32: 32 -> 16 -> 8 -> 4 -> 2 -> 1 (steps=5)
+
+=== Heap Construction Comparisons per Element ===
+N=10000 | rand_ins=2.271740 | rand_bu=1.878940 | asc_ins=11.363100 (total=113631) | asc_bu=1.998200 (total=19982) | desc_ins=9999 (N-1=9999) | desc_bu=9999 (N-1=9999)
+N=100000 | rand_ins=2.278958 | rand_bu=1.880938 | asc_ins=14.689460 (total=1468946) | asc_bu=1.999780 (total=199978) | desc_ins=99999 (N-1=99999) | desc_bu=99999 (N-1=99999)
+N=1000000 | rand_ins=2.280681 | rand_bu=1.881151 | asc_ins=17.951445 (total=17951445) | asc_bu=1.999974 (total=1999974) | desc_ins=999999 (N-1=999999) | desc_bu=999999 (N-1=999999)
+  N=1,000,000 (seeds 1..5) sift-up avg steps (excl. root) = 1.2807
+  Sift-up step >= k (% of N-1): >=1: 61.4658%, >=2: 32.6548%, >=3: 16.8065%, >=4: 8.5282%
+
+=== N = 1..5000 Ascending Bottom-up Bound Check ===
+Violations of comps <= 2(N-1): 0 | Violations of sum floor(N/2^k) <= N-1: 0 | Tightest gap 2(N-1) - comps for N>=2: 1 (at N=2)
+ALL ASSERTIONS PASSED FOR PROBLEM 09!

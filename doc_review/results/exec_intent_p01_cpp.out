@@ -1,0 +1,3 @@
+C++ unordered_map (reserved) fnv1a 32768 gen time: 1.97542 s
+C++ naive unordered_map<uint32_t, string> gen time: 2.9325 s
+EXIT 0

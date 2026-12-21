@@ -1,0 +1,7 @@
+hash31 gen time: 0.020366 s, fnv1a gen time: 0.318955 s (total 0.339322 s)
+hash31: total=32768, uniq=32768, all_same_hash=1 (hash=4207733696)
+fnv1a: total=32768, uniq=32768, all_same_hash=1 (hash=1217205052, expected=1217205052)
+init+1 distinct hashes: hash31=1, fnv1a=32768
+4-letter: total=456976, distinct_hashes=456976
+5-letter: total=11881376, distinct_hashes=11881196 (4+5 check time: 7.841 s)
+EXIT 0

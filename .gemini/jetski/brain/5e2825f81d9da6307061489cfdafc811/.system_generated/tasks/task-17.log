@@ -1,0 +1,38 @@
+=== Project 15: N-Queen Speed Competition Verification ===
+
+1. N = 1..14 Solutions, Visited States, Symmetry Ratio, and Bug Test:
+   N | Solutions | Base Visited | Sym Visited | Ratio(%) | Mid(sol/vis) | Bug2xMid
+   1 |         1 |            2 |           2 |  100.00% |     1/1      |        2 (WRONG)
+   2 |         0 |            3 |           2 |   66.67% |     0/0      |        0
+   3 |         0 |            6 |           4 |   66.67% |     0/1      |        0
+   4 |         2 |           17 |           9 |   52.94% |     0/0      |        2
+   5 |        10 |           54 |          32 |   59.26% |     2/9      |       12 (WRONG)
+   6 |         4 |          153 |          77 |   50.33% |     0/0      |        4
+   7 |        40 |          552 |         316 |   57.25% |     6/79     |       46 (WRONG)
+   8 |        92 |         2057 |        1029 |   50.02% |     0/0      |       92
+   9 |       352 |         8394 |        4704 |   56.04% |    54/1013   |      406 (WRONG)
+  10 |       724 |        35539 |       17770 |   50.00% |     0/0      |      724
+  11 |      2680 |       166926 |       91393 |   54.75% |   350/15859  |     3030 (WRONG)
+  12 |     14200 |       856189 |      428095 |   50.00% |     0/0      |    14200
+  13 |     73712 |      4674890 |     2531729 |   54.16% |  8070/388567 |    81782 (WRONG)
+  14 |    365596 |     27358553 |    13679277 |   50.00% |     0/0      |   365596
+   -> N=1..14 exact match (array/base/sym/par4): PASS
+   -> N=8..14 symmetry visited <= 65%: PASS
+
+2. N = 14 Timing Benchmark (10 runs each: median [min ~ max]):
+   Baseline (1T) : median 0.2689s [0.2669s ~ 0.2914s]
+   Symmetry (1T) : median 0.1347s [0.1338s ~ 0.1640s]
+   Parallel (1T) : median 0.1359s [0.1342s ~ 0.1397s]
+   Parallel (2T) : median 0.0692s [0.0685s ~ 0.0708s]
+   Parallel (4T) : median 0.0353s [0.0347s ~ 0.0396s]
+
+3. N = 15, 16, 17 Verification:
+   N = 15 (4T): sol = 2279184 (expected 2279184, MATCH), sym_vis = 91883699, time = 0.231s
+   N = 16 (4T): sol = 14772512 (expected 14772512, MATCH), sym_vis = 570595152, time = 1.467s
+   N = 17 (4T): sol = 95815104 (MATCH), vis = 4276033037 (doc: 4276033037 -> EXACT MATCH), time = 11.198s
+     Per-thread visited: T0=1070185299 T1=1083774924 T2=1035989286 T3=1086083518
+   N = 17 (2T): sol = 95815104 (MATCH), vis = 4276033037 (doc: 4276033037 -> EXACT MATCH), time = 21.215s
+     Per-thread visited: T0=2145671399 T1=2130361628
+   N = 17 (1T): sol = 95815104 (MATCH), vis = 4276033037 (doc: 4276033037 -> EXACT MATCH), time = 42.123s
+     Per-thread visited: T0=4276033027
+   N = 17 (direct Sym 1T): sol = 95815104, vis = 4276033037 (mid_sol=8026228, mid_vis=535044141), time = 43.017s

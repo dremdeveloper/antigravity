@@ -1,0 +1,3 @@
+mode 0 (siftUp build) McIlroy calls = 1268777 (bound = 1143017)
+mode 1 (3-cmp siftDown) McIlroy calls = 1079507 (bound = 1143017)
+EXIT 0

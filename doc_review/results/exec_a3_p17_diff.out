@@ -1,0 +1,16 @@
+=== Project 17: Text Comparator (diffLines) Verification ===
+1. Memory arithmetic checks: 100,001^2 * 4 = 40000800004 bytes; 100,000 * 1,563 * 8 = 1250400000 bytes
+2. 6-line Hirschberg split sums (j = 0..6): 2, 3, 4, 3, 3, 2, 2 -> 100% MATCH (diffLines kept=4, del=2, ins=2, restore=PASS)
+3. Hash31 collision tests:
+   hash31("Aa") = 2112, hash31("BB") = 2112
+   diffLines({"Aa"}, {"BB"}): kept=0, del=1, ins=1, restore=OK -> PASS
+   255-byte colliding lines (hash=3631496760 vs 3631496760): kept=1 (LCS=1), del=1, ins=1, restore=OK -> PASS
+4. Edge cases (NULL/0-line, empty strings, marker prefixes): PASS; 500 random vs 2D-DP LCS: PASS
+5. 100,000 identical repeated lines test: kept=100000, edits=0, restore=OK, time=0.0257s -> PASS
+6. 100,000 vs 99985 Benchmark (expected nb=99985):
+   LCS (kept lines)     = 99324 (expected 99,324 -> EXACT MATCH)
+   Deletions / Inserts  = 676 / 661, Total changes = 1337 (expected 1,337 -> EXACT MATCH)
+   Exact reconstruction = orig:100% MATCH, mod:100% MATCH
+   Execution time       = 0.0537 sec (limit: <= 10.0 sec -> PASS)
+   Peak RSS memory      = 10768384 bytes (10.77 MB) (limit: <= 100,000,000 bytes -> PASS)
+EXIT 0

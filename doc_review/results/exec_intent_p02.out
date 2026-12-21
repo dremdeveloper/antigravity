@@ -1,0 +1,91 @@
+Musser N=8: 1, 5, 3, 7, 2, 4, 6, 8
+2,000 small tests passed: 1
+
+=== Pure quickSortMed3 (cfg 0,0,0) ===
+  Random    : 335299
+  Sorted    : 282672
+  Reverse   : 518623
+  AllEqual  : 200049997
+  UpDown    : 7768759
+  Musser    : 25255919
+  McIlroy   : 100030000
+
+=== Pure quickSortMed3 on McIlroy with variant arg orders ===
+  std (<=, med3 std)           -> UpDown=7768759, Musser=25255919, McIlroy=100030000 (ok=1)
+  strict (<, med3 std)         -> UpDown=7783277, Musser=25255919, McIlroy=100030000 (ok=1)
+  rev_part (cmp(piv,A[j])>=0)  -> UpDown=7768759, Musser=25255919, McIlroy=100030000 (ok=1)
+  rev_med3                     -> UpDown=7768759, Musser=25255919, McIlroy=100030000 (ok=1)
+  rev_both                     -> UpDown=7768759, Musser=25255919, McIlroy=100030000 (ok=1)
+  j<=right self-cmp pivot      -> UpDown=7778759, Musser=25265919, McIlroy=100040000 (ok=1)
+
+=== introSort (max_depth = 28, bound 4*N*log2(N) = 1,143,017) ===
+Config: P0(<=) M0 H0(std siftDown)
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual):  619588 PASS (ok=1)
+  T5(UpDown  ):  881682 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1051832 PASS (ok=1)
+Config: P1(<)  M0 H0
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual):  619588 PASS (ok=1)
+  T5(UpDown  ):  880397 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1051832 PASS (ok=1)
+Config: P2(rev) M0 H0
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual):  619588 PASS (ok=1)
+  T5(UpDown  ):  881682 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1051832 PASS (ok=1)
+Config: P2(rev) M1(rev) H0
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual):  619588 PASS (ok=1)
+  T5(UpDown  ):  881682 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1051832 PASS (ok=1)
+Config: P0 M0 H1(rev child cmp)
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual):  619588 PASS (ok=1)
+  T5(UpDown  ):  881682 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1052476 PASS (ok=1)
+Config: P0 M0 H2(CLRS heapify)
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual):  619588 PASS (ok=1)
+  T5(UpDown  ):  881682 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1061802 PASS (ok=1)
+Config: P0 M0 H3(strict > break)
+  T1(Random  ):  335299 PASS (ok=1)
+  T2(Sorted  ):  282672 PASS (ok=1)
+  T3(Reverse ):  517179 PASS (ok=1)
+  T4(AllEqual): 1093280 PASS (ok=1)
+  T5(UpDown  ):  881838 PASS (ok=1)
+  T6(Musser  ):  745383 PASS (ok=1)
+  T7(McIlroy ): 1051832 PASS (ok=1)
+Config: P3(j<=right) M0 H0
+  T1(Random  ):  346701 PASS (ok=1)
+  T2(Sorted  ):  294480 PASS (ok=1)
+  T3(Reverse ):  526952 PASS (ok=1)
+  T4(AllEqual):  619616 PASS (ok=1)
+  T5(UpDown  ):  882276 PASS (ok=1)
+  T6(Musser  ):  749818 PASS (ok=1)
+  T7(McIlroy ): 1051860 PASS (ok=1)
+
+=== Depth limits 14, 28, 56 on McIlroy ===
+  depth=14 -> calls=771883 (ok=1)
+  depth=28 -> calls=1051832 (ok=1)
+  depth=56 -> calls=1607377 (ok=1)
+EXIT 0

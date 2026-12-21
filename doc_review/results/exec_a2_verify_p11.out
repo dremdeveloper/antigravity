@@ -1,0 +1,43 @@
+=== Problem 11: 10 DP Rows Verification ===
+(4, 5): calls=9, sols=2 | match=YES (0.005214 ms)
+(10, 20): calls=251, sols=31 | match=YES (0.007128 ms)
+(20, 60): calls=50643, sols=3991 | match=YES (0.025567 ms)
+(25, 100): calls=1578322, sols=90888 | match=YES (0.070679 ms)
+(30, 150): calls=47957871, sols=2153421 | match=YES (0.094697 ms)
+(30, 200): calls=244740290, sols=7026242 | match=YES (0.105098 ms)
+(36, 250): calls=6291760698, sols=187385984 | match=YES (0.267199 ms)
+(40, 300): calls=72738198430, sols=2016576382 | match=YES (0.244099 ms)
+(50, 500): calls=93425834483684, sols=1821100819805 | match=YES (12.8456 ms)
+(60, 800): calls=182108577393260065, sols=2370644906490213 | match=YES (1.39335 ms)
+
+=== Actual Full Backtracking of (36, 250) ===
+Actual calls=6291760698, actual sols=187385984 (4-core wall time=25.9402 s)
+  First choice 1: calls=3104346654 (49.340%)
+  First choice 2: calls=1551818820 (24.664%)
+  First choice 3: calls=785849753 (12.490%)
+  First choice 4: calls=403042784 (6.406%)
+  First choice 5: calls=209265672 (3.326%)
+
+36*35*...*23 > 2^64-1? YES (ratio to 2^64-1 = 17.941)
+
+(4, 5) child-before-call pruning: calls=8, sols=2 (doc: 9 -> 8, sols 2)
+
+=== Knuth Estimation on (36, 250), Seeds 1..10 ===
+--- RNG Mode: uniform_int_distribution ---
+  paths=100000 | avg=56.601% | median=12.276% | min=3.805% | max=440.265%
+  [1M seed 1 dist] median/true = 2.862e-07, paths > true = 0.144%, share of sum = 99.158%
+  paths=1000000 | avg=55.689% | median=21.439% | min=11.036% | max=348.836%
+--- RNG Mode: rng() % c ---
+  paths=100000 | avg=28.625% | median=10.608% | min=3.588% | max=80.039%
+  paths=1000000 | avg=49.209% | median=29.919% | min=10.676% | max=221.627%
+
+=== N-Queen N = 14 Exact Visited States & Knuth Estimation ===
+Total N=14 visited states (incl. empty root): 27358553
+Col 0 (leftmost) branch: 1603895, Col 6 & 7 (middle two): 2136838, 2136838
+  N-Queen N=14 seed 1 (100k paths): est=27274430.047 (error=-0.307%)
+  N-Queen N=14 seed 2 (100k paths): est=27346436.509 (error=-0.044%)
+  N-Queen N=14 seed 3 (100k paths): est=27250879.357 (error=-0.394%)
+  N-Queen N=14 seed 4 (100k paths): est=27350692.552 (error=-0.029%)
+  N-Queen N=14 seed 5 (100k paths): est=27541653.473 (error=+0.669%)
+ALL ASSERTIONS PASSED FOR PROBLEM 11!
+EXIT 0

@@ -1,0 +1,38 @@
+=== Project 16: 1,000,000-Intersection Pathfinding Engine Verification ===
+Theoretical adjacency matrix memory: 1,000,000 * 1,000,000 * 4 = 4000000000000 bytes
+
+1. Array-scan vs Min-Heap Comparison:
+   S =  100 (V =   10000): Array = 0.5057s, Heap = 0.0019s, All distances match = YES
+   S =  316 (V =   99856): Array = 28.0118s, Heap = 0.0492s, All distances match = YES
+   S = 1000 (V = 1000000): Array = TIMEOUT (> 2.24s), Heap = 0.7403s
+
+2. Standard City (1000 x 1000, low = 1):
+   [AdjList mode: append | Memory: 51952000 bytes (51.95 MB) | Directed edges: 3996000]
+     (0,0)->(999,999): dist = 47006, path_intersections = 2095, sum_road_times = 47006, valid_steps = YES, d(0)==0: YES, tri_ineq(early_clamped) = PASS
+     Full heap exhaustion: total_pops = 1318002, stale_pops = 318002 (24.13%), tri_ineq(full) = PASS
+     Neighbor checks: skip_stale = 3996000 (0.7593s) vs no_skip = 5266964 (0.7495s)
+   [AdjList mode: prepend | Memory: 51952000 bytes (51.95 MB) | Directed edges: 3996000]
+     (0,0)->(999,999): dist = 47006, path_intersections = 2095, sum_road_times = 47006, valid_steps = YES, d(0)==0: YES, tri_ineq(early_clamped) = PASS
+     Full heap exhaustion: total_pops = 1318027, stale_pops = 318027 (24.13%), tri_ineq(full) = PASS
+     Neighbor checks: skip_stale = 3996000 (0.5338s) vs no_skip = 5267063 (0.6191s)
+
+3. Dijkstra vs A* Comparison (low = 1 and low = 50):
+   low= 1 | Full (0,0)->(999,999)       | Dijk: dist= 47006, settled= 999996 | A*: dist= 47006, settled= 999995 (100.00%)
+   low= 1 | Center (250,250)->(750,750) | Dijk: dist= 23669, settled= 820386 | A*: dist= 23669, settled= 794276 (96.82%)
+   low=50 | Full (0,0)->(999,999)       | Dijk: dist=122969, settled=1000000 | A*: dist=122969, settled= 999997 (100.00%)
+   low=50 | Center (250,250)->(750,750) | Dijk: dist= 61727, settled= 871149 | A*: dist= 61727, settled= 338962 (38.91%)
+
+4. Weighted A* on City 2 (low = 50), Center (250,250)->(750,750):
+   adj=append , tie=0, weight=1.5: dist = 65193 (> 61727: YES), settled = 1164 / 871149 (0.134%)
+   adj=append , tie=1, weight=1.5: dist = 65223 (> 61727: YES), settled = 1164 / 871149 (0.134%)
+   adj=append , tie=2, weight=1.5: dist = 65352 (> 61727: YES), settled = 1146 / 871149 (0.132%)
+   adj=append , tie=0, weight=2.0: dist = 66720 (> 61727: YES), settled = 1001 / 871149 (0.115%)
+   adj=append , tie=1, weight=2.0: dist = 66720 (> 61727: YES), settled = 1001 / 871149 (0.115%)
+   adj=append , tie=2, weight=2.0: dist = 66720 (> 61727: YES), settled = 1001 / 871149 (0.115%)
+   adj=prepend, tie=0, weight=1.5: dist = 65022 (> 61727: YES), settled = 1155 / 871153 (0.133%)
+   adj=prepend, tie=1, weight=1.5: dist = 65223 (> 61727: YES), settled = 1164 / 871153 (0.134%)
+   adj=prepend, tie=2, weight=1.5: dist = 65168 (> 61727: YES), settled = 1149 / 871153 (0.132%)
+   adj=prepend, tie=0, weight=2.0: dist = 66671 (> 61727: YES), settled = 1001 / 871153 (0.115%)
+   adj=prepend, tie=1, weight=2.0: dist = 66720 (> 61727: YES), settled = 1001 / 871153 (0.115%)
+   adj=prepend, tie=2, weight=2.0: dist = 66671 (> 61727: YES), settled = 1001 / 871153 (0.115%)
+EXIT 0

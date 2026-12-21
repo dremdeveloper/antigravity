@@ -1,0 +1,5 @@
+1. 표준 quickSortMed3 + mcilroy_cmp: calls=100030000, nextValue=19999, 남은 gas 개수=1, 마지막 원소 value=20000
+2. 원소 2개 구간 1회 비교 최적화 시: calls=100029997 (차이=3)
+3. partition에서 cmp(pivot, A[j]) >= 0 사용 시: calls=100030000
+4. if (x == y) return 0; 제거 시: calls=100030000, nextValue=19999, gas_cnt=1, order_ok=1
+EXIT 0

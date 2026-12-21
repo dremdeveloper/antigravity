@@ -1,0 +1,26 @@
+=== Project 13: 8-Puzzle Verification ===
+Memory footprint: dist_arr = 362880 bytes, queue_arr = 131072 bytes, total = 493952 bytes (limit: 1,000,000)
+1. Bijection test over all 362,880 permutations: PASS
+2. Standard BFS (U, D, L, R): total_visited = 181440, max_dist = 31, max_q(after_pop) = 24054, max_q(before_pop) = 24055
+   Distance 0..31 table (all 32 rows) match: 100% MATCH (sum = 181440)
+   States at distance 31:
+     Board (id=266381): 6 4 7 / 8 5 0 / 3 2 1
+     Board (id=357478): 8 6 7 / 2 5 4 / 3 0 1
+   Inversion parity check: PASS (even=181440, odd=181440)
+3. 31-move path simulation: valid_moves=YES, reaches_goal=YES, shortest_at_each_step=YES
+4. Reverse order BFS (R, L, D, U): counts_identical=YES, max_q(after_pop)=24048, max_q(before_pop)=24049
+   Checking queue peaks for notable orders:
+     Order UDLR: after_pop=24054, before_pop=24055
+     Order UDRL: after_pop=24053, before_pop=24054
+     Order ULDR: after_pop=24053, before_pop=24054
+     Order DURL: after_pop=24048, before_pop=24049
+     Order DRLU: after_pop=24053, before_pop=24054
+     Order LURD: after_pop=24053, before_pop=24054
+     Order LRUD: after_pop=24054, before_pop=24055
+     Order LRDU: after_pop=24053, before_pop=24054
+     Order RDUL: after_pop=24053, before_pop=24054
+     Order RLDU: after_pop=24048, before_pop=24049
+5. No row-boundary check BFS: total_visited = 181440, max_dist = 28
+   First distance count discrepancy at dist = 2: standard = 4, no_boundary = 5
+   Dist 0..5 counts (no_boundary): 1, 2, 5, 12, 31, 56
+EXIT 0
